@@ -9,7 +9,7 @@ ICON="$HOME/.local/share/icons/hicolor/256x256/apps/tuxmeeter.png"
 
 if [ "$1" = "--uninstall" ]; then
     pkill -f "python3 -m tuxmeeter" 2>/dev/null || true
-    rm -rf "$APP_DIR" "$BIN" "$DESKTOP" "$ICON"
+    rm -rf "$APP_DIR" "$BIN" "$DESKTOP" "$ICON" "$HOME/.config/autostart/tuxmeeter.desktop"
     echo "TuxMeeter removed. Your settings are kept in ~/.config/tuxmeeter"
     exit 0
 fi
