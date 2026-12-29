@@ -23,7 +23,7 @@ A mixer for Linux in the style of Voicemeeter Potato. It creates virtual inputs 
 - **Effect chain** on every channel and output with 24 effects in the style of EasyEffects (compressor, gate, noise reduction, deesser, reverb, pitch …), reorderable and bypassable
 - **Import and export** of EQ presets (TuxMeeter, Equalizer APO / AutoEQ, EasyEffects), effect chains (TuxMeeter, EasyEffects) and the complete mixer settings
 - **Import of Voicemeeter settings** (Standard, Banana, Potato) to move your Windows setup over
-- Dark, light and system theme; the window fits itself to the channels you show
+- Dark, light and system theme with four accent colors; the window fits itself to the channels you show
 - **Updates itself**: the AppImage finds new releases and installs them with one click
 - English and German interface
 
@@ -203,6 +203,7 @@ In Discord, pick `TuxMeeter-B1` as the input device and turn off Discord's noise
 ## Window and theme
 
 - *View → Theme* switches between dark, light and *System*, which follows the light/dark setting of your desktop
+- *View → Accent color* offers violet, blue, green and pink. The colors of the sections stay the same
 - The window is as wide as the channels you show. Hide channels and it shrinks; you can still make it narrower and scroll sideways. *View → Fit window to channels* (Ctrl+0) brings it back to the full width. TuxMeeter remembers the window size
 
 ![Light theme with fewer channels](docs/screenshot-light.png)

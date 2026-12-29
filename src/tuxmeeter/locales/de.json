@@ -285,5 +285,10 @@
   "{program} failed": "{program} fehlgeschlagen",
   "{source} → {target}": "{source} → {target}",
   "{source} → {target}, app “{app}” assigned": "{source} → {target}, App „{app}“ zugewiesen",
-  "● green: playing right now · ● grey: assigned, not playing": "● grün: spielt gerade · ● grau: zugewiesen, spielt nicht"
+  "● green: playing right now · ● grey: assigned, not playing": "● grün: spielt gerade · ● grau: zugewiesen, spielt nicht",
+  "Accent color": "Akzentfarbe",
+  "Violet": "Violett",
+  "Blue": "Blau",
+  "Green": "Grün",
+  "Pink": "Pink"
 }

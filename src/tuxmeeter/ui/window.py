@@ -6,6 +6,7 @@ from pathlib import Path
 from PySide6 import QtCore, QtGui, QtWidgets
 
 from .. import __version__, desktop_entry
+from ..accents import accent_icon, accent_names
 from ..config import BUFFER_SIZES, channel_cfg, is_enabled, save_config
 from ..constants import APP_NAME, HW_BUSES, HW_INPUTS, NODE_PREFIX, VIRT_BUSES, VIRT_INPUTS, virt_desc, virt_node
 from ..i18n import available_languages, tr
@@ -211,6 +212,15 @@ class MainWindow(QtWidgets.QMainWindow):
             action.setChecked(self.cfg["theme"] == key)
             action.triggered.connect(lambda _c=False, k=key: self.set_theme(k))
             theme_group.addAction(action)
+        accent_menu = view.addMenu(tr("Accent color"))
+        mark(accent_menu.menuAction(), "palette")
+        accent_group = QtGui.QActionGroup(self)
+        for key, label in accent_names():
+            action = accent_menu.addAction(accent_icon(key), label)
+            action.setCheckable(True)
+            action.setChecked(self.cfg["accent"] == key)
+            action.triggered.connect(lambda _c=False, k=key: self.set_accent(k))
+            accent_group.addAction(action)
         lang_menu = view.addMenu(tr("Language"))
         mark(lang_menu.menuAction(), "language")
         group = QtGui.QActionGroup(self)
@@ -281,6 +291,11 @@ class MainWindow(QtWidgets.QMainWindow):
         self.schedule_save()
         self.restyle()
 
+    def set_accent(self, name):
+        self.cfg["accent"] = name
+        self.schedule_save()
+        self.restyle()
+
     def on_color_scheme(self, _scheme):
         """Follows the system's light or dark mode when the theme is set to system."""
         if self.cfg["theme"] == "system":
@@ -288,7 +303,7 @@ class MainWindow(QtWidgets.QMainWindow):
 
     def restyle(self):
         """Applies the theme and rebuilds the mixer, because some colors are baked into widgets."""
-        apply_theme(QtWidgets.QApplication.instance(), self.cfg["theme"])
+        apply_theme(QtWidgets.QApplication.instance(), self.cfg["theme"], self.cfg["accent"])
         self.build_mixer()
         self.apply_icons()
         if self.tray is not None:
@@ -381,7 +396,7 @@ class MainWindow(QtWidgets.QMainWindow):
         and whether the menu entry was offered are kept from the current settings.
         """
         new["language"] = self.cfg["language"]
-        for key in ("menu_entry_asked", "theme", "window", "defaults"):
+        for key in ("menu_entry_asked", "theme", "accent", "window", "defaults"):
             new[key] = self.cfg.get(key)
         self.cfg.clear()
         self.cfg.update(new)

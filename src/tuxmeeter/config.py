@@ -1,5 +1,6 @@
 import json
 
+from .accents import ACCENTS, DEFAULT_ACCENT
 from .constants import (
     BAND_DEFAULTS,
     BUSES,
@@ -111,8 +112,8 @@ HIDDEN_BY_DEFAULT = ("HW3", "A3", "A4", "A5", "B3")
 
 def default_config():
     """The settings for a fresh install. Rarely used channels start hidden."""
-    cfg = {"language": "en", "theme": "dark", "buffer": DEFAULT_BUFFER, "menu_entry_asked": False,
-           "close_to_tray": True, "tray_hint_shown": False, "window": None,
+    cfg = {"language": "en", "theme": "dark", "accent": DEFAULT_ACCENT, "buffer": DEFAULT_BUFFER,
+           "menu_entry_asked": False, "close_to_tray": True, "tray_hint_shown": False, "window": None,
            "defaults": {"sink": None, "source": None}, "update_check": True, "skipped_version": "",
            "monitor": {"bus": "A1", "gain_db": -6.0},
            "inputs": {k: default_channel(k) for k in INPUTS}, "buses": {k: default_channel(k) for k in BUSES}}
@@ -138,6 +139,8 @@ def merge_config(stored, base=None):
         cfg["buffer"] = stored["buffer"]
     if stored.get("theme") in THEMES:
         cfg["theme"] = stored["theme"]
+    if stored.get("accent") in ACCENTS:
+        cfg["accent"] = stored["accent"]
     defaults = stored.get("defaults") if isinstance(stored.get("defaults"), dict) else {}
     for kind, keys in (("sink", VIRT_INPUTS), ("source", VIRT_BUSES)):
         if defaults.get(kind) in keys:
@@ -200,6 +203,12 @@ def load_theme():
     """The stored theme, needed before the window is built."""
     value = _stored("theme")
     return value if value in THEMES else "dark"
+
+
+def load_accent():
+    """The stored accent color, needed before the window is built."""
+    value = _stored("accent")
+    return value if value in ACCENTS else DEFAULT_ACCENT
 
 
 def load_buffer():
