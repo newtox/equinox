@@ -39,7 +39,11 @@ class Mixer:
             if not ch.cfg.get("enabled", True):
                 continue
             ch.set_silenced(solo and not ch.cfg.get("solo"))
-            y = ch.process(blocks[key])
+            x = blocks[key]
+            # One broken sample (NaN or infinity) would stay in the filters and silence the channel for good.
+            if not np.isfinite(x).all():
+                x = np.nan_to_num(x, nan=0.0, posinf=0.0, neginf=0.0)
+            y = ch.process(x)
             for b in ch.routes:
                 acc[b] += y
             if ch.cfg.get("monitor") and not ch.cfg.get("mute") and not ch.silenced:

@@ -129,3 +129,16 @@ def test_rejects_garbage(tmp_path):
     path.write_text("nothing useful here")
     with pytest.raises(presets.PresetError):
         presets.import_eq(path)
+
+
+@pytest.mark.parametrize("text", [
+    '{"format": "tuxmeeter-eq"}',
+    '{"output": {"plugins_order": ["equalizer#0"], "equalizer#0": {"left": {"band0": {"frequency": null}}}}}',
+    "Filter 1: ON PK Fc 1.2.3 Hz Gain 1 dB",
+    "Filter 1: ON PK Fc 100 Hz Gain 1 dB BW Oct 0",
+])
+def test_damaged_eq_preset_gives_a_preset_error(tmp_path, text):
+    path = tmp_path / "eq.json"
+    path.write_text(text, "utf-8")
+    with pytest.raises(presets.PresetError):
+        presets.import_eq(path)

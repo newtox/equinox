@@ -149,13 +149,8 @@ def parse_easyeffects_eq(data):
     return {"enabled": not eq_data.get("bypass", False), "preamp": preamp, "bands": bands}
 
 
-def import_eq(path):
-    """Imports an EQ from a TuxMeeter preset, an EasyEffects preset or an Equalizer APO file.
-
-    Raises:
-        PresetError: If the file can't be read as any of them.
-    """
-    text = _read(path)
+def _parse_eq(text):
+    """The EQ in the text, whichever of the supported formats it has."""
     data = _read_json(text)
     if isinstance(data, dict):
         if data.get("format") == EQ_FORMAT:
@@ -168,6 +163,24 @@ def import_eq(path):
             raise PresetError("unknown preset format")
     else:
         eq = parse_apo(text)
+    if not isinstance(eq, dict):
+        raise PresetError("the preset has no equalizer")
+    return eq
+
+
+def import_eq(path):
+    """Imports an EQ from a TuxMeeter preset, an EasyEffects preset or an Equalizer APO file.
+
+    Raises:
+        PresetError: If the file can't be read as any of them.
+    """
+    text = _read(path)
+    try:
+        eq = _parse_eq(text)
+    except (AttributeError, TypeError, ZeroDivisionError, ValueError) as e:
+        if isinstance(e, PresetError):
+            raise
+        raise PresetError("the preset is damaged") from e
     if len(eq.get("bands", [])) > MAX_BANDS:
         eq["bands"] = eq["bands"][:MAX_BANDS]
     return normalize_eq(eq, keep_enabled=True)

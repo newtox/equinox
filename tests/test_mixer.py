@@ -91,3 +91,17 @@ def test_solo_silences_monitor_of_other_inputs():
     cfg["inputs"]["V1"]["solo"] = True
     out = mixer(cfg).run(blocks(HW1=0.5), 256)
     assert out["A2"][0, -1] == 0
+
+
+@pytest.mark.parametrize("bad", [np.nan, np.inf])
+def test_broken_sample_does_not_silence_the_channel(bad):
+    cfg = default_config()
+    cfg["inputs"]["HW1"]["eq"]["enabled"] = True
+    m = mixer(cfg)
+    broken = blocks(HW1=0.5)
+    broken["HW1"][:, 5] = bad
+    assert np.isfinite(m.run(broken, 256)["B1"]).all()
+    for _ in range(50):
+        out = m.run(blocks(HW1=0.5), 256)
+    assert np.isfinite(out["B1"]).all()
+    assert np.abs(out["B1"]).max() > 0.1

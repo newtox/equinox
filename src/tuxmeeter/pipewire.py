@@ -250,12 +250,14 @@ class Linker(threading.Thread):
         """
         while not self.stopped.is_set():
             self.defaults = {kind: get_default(kind) for kind in ("sink", "source")}
-            try:
-                self.apply_apps()
-                self.reconcile()
-                self.error = ""
-            except Exception as e:
-                self.error = str(e)
+            errors = []
+            # Separately, so a problem with the apps can't keep the devices from being linked.
+            for step in (self.apply_apps, self.reconcile):
+                try:
+                    step()
+                except Exception as e:
+                    errors.append(str(e))
+            self.error = "\n".join(errors)
             # pw-link has no change events, so the graph is polled; poke() wakes the loop early.
             self.wake.wait(2.0)
             self.wake.clear()

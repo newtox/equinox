@@ -116,3 +116,24 @@ def test_process_name_finds_windows_executable(tmp_path, monkeypatch):
     real_path = pipewire.Path
     monkeypatch.setattr(pipewire, "Path", lambda p: real_path(str(p).replace("/proc", str(tmp_path / "proc"))))
     assert pipewire.process_name(7) == "Game"
+
+
+def test_devices_are_linked_even_if_the_apps_fail(monkeypatch):
+    from tuxmeeter import pipewire
+    from tuxmeeter.config import default_config
+
+    linker = pipewire.Linker(default_config())
+    linked = []
+
+    def broken_apps():
+        raise ValueError("no JSON")
+
+    def reconcile():
+        linked.append(True)
+        linker.stop()
+
+    monkeypatch.setattr(pipewire, "get_default", lambda _kind: "")
+    monkeypatch.setattr(linker, "apply_apps", broken_apps)
+    monkeypatch.setattr(linker, "reconcile", reconcile)
+    linker.run()
+    assert linked and linker.error == "no JSON"
