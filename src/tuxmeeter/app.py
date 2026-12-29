@@ -10,7 +10,7 @@ import time
 
 from PySide6 import QtCore, QtNetwork, QtWidgets
 
-from . import __version__, desktop_entry, updater
+from . import __version__, control, desktop_entry, updater
 from .config import load_config, load_theme, save_config
 from .constants import APP_ID, APP_NAME, LOG_DIR, RUNTIME_DIR
 from .engine import Engine
@@ -67,16 +67,24 @@ def handle_instance_message(win, data):
 
 
 def listen_for_instances(win):
-    """Listens on a local socket for instances started later, see contact_running_instance()."""
+    """Listens on a local socket for instances started later, see contact_running_instance(),
+    and for requests from other programs, see control.py.
+    """
     QtNetwork.QLocalServer.removeServer(SERVER_NAME)
     server = QtNetwork.QLocalServer(win)
 
     def on_message(conn):
-        answer = handle_instance_message(win, bytes(conn.readAll()))
-        conn.write(f"{answer}\n".encode())
-        conn.flush()
-        if answer == "quit":
-            QtCore.QTimer.singleShot(300, QtWidgets.QApplication.quit)
+        while conn.canReadLine():
+            line = bytes(conn.readLine())
+            if control.is_request(line):
+                conn.write(control.answer(win, line))
+                conn.flush()
+                continue
+            answer = handle_instance_message(win, line)
+            conn.write(f"{answer}\n".encode())
+            conn.flush()
+            if answer == "quit":
+                QtCore.QTimer.singleShot(300, QtWidgets.QApplication.quit)
 
     def on_connection():
         while server.hasPendingConnections():

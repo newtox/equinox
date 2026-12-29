@@ -38,6 +38,7 @@ class Strip(QtWidgets.QFrame):
         self.dsp = (win.engine.inputs if self.is_input else win.engine.buses)[key]
         self.eq_dialog = None
         self.fx_dialog = None
+        self.route_buttons = {}
         self.setObjectName("strip")
         self.setProperty("bus", not self.is_input)
         self.setProperty("section", kind)
@@ -109,6 +110,7 @@ class Strip(QtWidgets.QFrame):
                 btn.setToolTip(f"→ {channel_name(win.cfg['buses'][bus], bus)}")
                 btn.toggled.connect(lambda on, b=bus: self.on_route(b, on))
                 grid.addWidget(btn, row, col)
+                self.route_buttons[bus] = btn
             v.addLayout(grid)
 
         tools = QtWidgets.QHBoxLayout()

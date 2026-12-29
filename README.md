@@ -148,6 +148,19 @@ The **S** button on an input mutes all other inputs while it is on, like *Solo* 
 - Starting TuxMeeter a second time brings the running window to the front. If the one you start is newer (e.g. you downloaded a new AppImage by hand), the old one quits and the new one takes over.
 - If you move the AppImage, the autostart entry is updated the next time you start it.
 
+## Remote control
+
+Programs like [TuxDeck](https://github.com/newtox/tuxdeck) can control the running mixer through a local socket that only your user can reach, `/tmp/tuxmeeter-<uid>`. Every request is one line of JSON, the answer is one line with `ok` and the state of all visible channels.
+
+| Request | What it does |
+|---|---|
+| `{"command": "state"}` | Only returns the state |
+| `{"command": "switch", "channel": "HW1", "switch": "mute"}` | Switches `mute`, `solo` or `monitor` over |
+| `{"command": "route", "channel": "HW1", "bus": "A1"}` | Switches the route to an output over |
+| `{"command": "gain", "channel": "V3", "db": -12}` | Sets the fader, `"step": -2` moves it instead |
+
+`"on": true` or `false` switches to that state instead of over.
+
 ## Updates
 
 The AppImage checks GitHub for a new release a few seconds after it starts. If there is one, it asks whether to install it: TuxMeeter downloads the new AppImage, checks it against the release checksum, replaces the old file and restarts. If the file name contains the version, the new file gets the new version in its name, and the menu entry and the autostart entry are moved to it.
@@ -251,6 +264,7 @@ src/tuxmeeter/
 ├── __main__.py     entry point, restart through pw-jack
 ├── app.py          startup and cleanup
 ├── desktop_entry.py  application menu entry for the AppImage
+├── control.py      requests from other programs, e.g. a stream deck
 ├── constants.py    channels, device names, defaults
 ├── config.py       loading/saving settings
 ├── labels.py       default channel names and EQ band types
