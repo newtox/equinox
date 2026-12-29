@@ -8,6 +8,7 @@ from .config import MAX_BANDS, merge_config, new_band, normalize_effects, normal
 from .effects import REGISTRY, normalize_effect_cfg
 from .i18n import tr
 
+# These keep the names from before the program was renamed, so old and new files work in both.
 EQ_FORMAT = "tuxmeeter-eq"
 EFFECTS_FORMAT = "tuxmeeter-effects"
 SETTINGS_FORMAT = "tuxmeeter-settings"
@@ -169,7 +170,7 @@ def _parse_eq(text):
 
 
 def import_eq(path):
-    """Imports an EQ from a TuxMeeter preset, an EasyEffects preset or an Equalizer APO file.
+    """Imports an EQ from an Equinox preset, an EasyEffects preset or an Equalizer APO file.
 
     Raises:
         PresetError: If the file can't be read as any of them.
@@ -187,7 +188,7 @@ def import_eq(path):
 
 
 def export_eq(eq, path):
-    """Exports the EQ, as Equalizer APO text for .txt files and as a TuxMeeter preset otherwise."""
+    """Exports the EQ, as Equalizer APO text for .txt files and as an Equinox preset otherwise."""
     path = Path(path)
     if path.suffix.lower() == ".txt":
         path.write_text(format_apo(eq), "utf-8")
@@ -221,7 +222,7 @@ EE_PARAM_ALIASES = {
 
 def parse_easyeffects_effects(data):
     """Reads the effect chain of an EasyEffects preset in its order.
-    Effects TuxMeeter doesn't have are skipped, parameter names are mapped where they differ.
+    Effects Equinox doesn't have are skipped, parameter names are mapped where they differ.
 
     Raises:
         PresetError: If it isn't an EasyEffects preset.
@@ -251,7 +252,7 @@ def parse_easyeffects_effects(data):
 
 
 def import_effects(path):
-    """Imports an effect chain from a TuxMeeter or EasyEffects preset.
+    """Imports an effect chain from an Equinox or EasyEffects preset.
 
     Raises:
         PresetError: If the file isn't one of them.
@@ -274,14 +275,14 @@ def export_effects(effects, path):
 
 
 def import_settings(path):
-    """Imports all settings from a TuxMeeter settings file.
+    """Imports all settings from an Equinox settings file.
 
     Raises:
         PresetError: If it isn't one.
     """
     data = _read_json(_read(path))
     if not isinstance(data, dict) or data.get("format") != SETTINGS_FORMAT:
-        raise PresetError("not a TuxMeeter settings file")
+        raise PresetError("not an Equinox settings file")
     return merge_config(data.get("settings"))
 
 

@@ -1,9 +1,9 @@
 import numpy as np
 import pytest
 
-from tuxmeeter.config import default_config
-from tuxmeeter.constants import BUSES, INPUTS
-from tuxmeeter.mixer import Mixer
+from equinox.config import default_config
+from equinox.constants import BUSES, INPUTS
+from equinox.mixer import Mixer
 
 FS = 48000
 

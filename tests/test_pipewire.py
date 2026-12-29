@@ -1,6 +1,6 @@
 import pytest
 
-from tuxmeeter.pipewire import split_lr
+from equinox.pipewire import split_lr
 
 
 @pytest.mark.parametrize(("ports", "expected"), [
@@ -17,8 +17,8 @@ def test_split_lr(ports, expected):
 
 
 def test_virtual_devices_only_for_enabled_channels(monkeypatch):
-    from tuxmeeter import pipewire
-    from tuxmeeter.config import default_config
+    from equinox import pipewire
+    from equinox.config import default_config
 
     calls = []
 
@@ -46,7 +46,7 @@ def test_virtual_devices_only_for_enabled_channels(monkeypatch):
 
 
 def fake_pactl(monkeypatch, defaults):
-    from tuxmeeter import pipewire
+    from equinox import pipewire
 
     calls = []
 
@@ -65,8 +65,8 @@ def fake_pactl(monkeypatch, defaults):
 
 
 def test_saved_defaults_are_set_again_at_start(monkeypatch):
-    from tuxmeeter import pipewire
-    from tuxmeeter.config import default_config
+    from equinox import pipewire
+    from equinox.config import default_config
 
     calls = fake_pactl(monkeypatch, {"sink": "alsa_output.speakers", "source": "alsa_input.rode"})
     cfg = default_config()
@@ -78,8 +78,8 @@ def test_saved_defaults_are_set_again_at_start(monkeypatch):
 
 
 def test_hidden_saved_default_keeps_the_system_default(monkeypatch):
-    from tuxmeeter import pipewire
-    from tuxmeeter.config import default_config
+    from equinox import pipewire
+    from equinox.config import default_config
 
     calls = fake_pactl(monkeypatch, {"sink": "alsa_output.speakers", "source": "alsa_input.rode"})
     cfg = default_config()
@@ -102,13 +102,13 @@ def test_hidden_saved_default_keeps_the_system_default(monkeypatch):
     ({"application.name": "null"}, "", ("", "")),
 ])
 def test_identify_app(props, exe, expected):
-    from tuxmeeter.pipewire import identify_app
+    from equinox.pipewire import identify_app
 
     assert identify_app(props, lambda _pid: exe) == expected
 
 
 def test_process_name_finds_windows_executable(tmp_path, monkeypatch):
-    from tuxmeeter import pipewire
+    from equinox import pipewire
 
     proc = tmp_path / "proc" / "7"
     proc.mkdir(parents=True)
@@ -119,8 +119,8 @@ def test_process_name_finds_windows_executable(tmp_path, monkeypatch):
 
 
 def test_devices_are_linked_even_if_the_apps_fail(monkeypatch):
-    from tuxmeeter import pipewire
-    from tuxmeeter.config import default_config
+    from equinox import pipewire
+    from equinox.config import default_config
 
     linker = pipewire.Linker(default_config())
     linked = []

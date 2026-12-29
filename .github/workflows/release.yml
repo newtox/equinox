@@ -23,7 +23,7 @@ jobs:
 
       - name: Read version
         run: |
-          VERSION=$(python -c "import re; print(re.search(r'__version__ = \"(.+)\"', open('src/tuxmeeter/__init__.py').read()).group(1))")
+          VERSION=$(python -c "import re; print(re.search(r'__version__ = \"(.+)\"', open('src/equinox/__init__.py').read()).group(1))")
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
 
       - name: Check that the tag matches the version
@@ -58,23 +58,23 @@ jobs:
 
       - name: Smoke test AppImage
         run: |
-          APPIMAGE_EXTRACT_AND_RUN=1 QT_QPA_PLATFORM=offscreen "dist/TuxMeeter-$VERSION-x86_64.AppImage" --version
+          APPIMAGE_EXTRACT_AND_RUN=1 QT_QPA_PLATFORM=offscreen "dist/Equinox-$VERSION-x86_64.AppImage" --version
 
       - name: Build source archive
         run: |
-          NAME="tuxmeeter-$VERSION"
+          NAME="equinox-$VERSION"
           git archive --format=tar.gz --prefix="$NAME/" -o "dist/$NAME.tar.gz" HEAD
 
       - uses: actions/upload-artifact@v4
         with:
-          name: tuxmeeter-${{ env.VERSION }}
+          name: equinox-${{ env.VERSION }}
           path: dist/*
 
       - name: Create release
         if: github.event_name == 'push'
         run: |
           gh release create "$GITHUB_REF_NAME" \
-            "dist/TuxMeeter-$VERSION-x86_64.AppImage" \
-            "dist/tuxmeeter-$VERSION.tar.gz" \
-            --title "TuxMeeter $VERSION" \
+            "dist/Equinox-$VERSION-x86_64.AppImage" \
+            "dist/equinox-$VERSION.tar.gz" \
+            --title "Equinox $VERSION" \
             --generate-notes

@@ -220,7 +220,7 @@ class EqDialog(QtWidgets.QDialog):
 
     def on_export(self):
         path = ask_save(self, tr("Export EQ preset"),
-                        tr("TuxMeeter EQ (*.json);;Equalizer APO / AutoEQ (*.txt)"),
+                        tr("Equinox EQ (*.json);;Equalizer APO / AutoEQ (*.txt)"),
                         safe_name(channel_name(self.strip.cfg, self.strip.key)) + "-eq")
         if not path:
             return

@@ -3,10 +3,10 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PYTHON_VERSION="${PYTHON_VERSION:-3.12}"
-VERSION="$(python3 -c "import re; print(re.search(r'__version__ = \"(.+)\"', open('$ROOT/src/tuxmeeter/__init__.py').read()).group(1))")"
+VERSION="$(python3 -c "import re; print(re.search(r'__version__ = \"(.+)\"', open('$ROOT/src/equinox/__init__.py').read()).group(1))")"
 BUILD="$ROOT/build/appimage"
-APPDIR="$BUILD/TuxMeeter-x86_64"
-OUT="$ROOT/dist/TuxMeeter-$VERSION-x86_64.AppImage"
+APPDIR="$BUILD/Equinox-x86_64"
+OUT="$ROOT/dist/Equinox-$VERSION-x86_64.AppImage"
 RNNOISE_VERSION="0.4.6"
 APPIMAGETOOL_URL="https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage"
 
@@ -19,7 +19,7 @@ mkdir -p "$BUILD/recipe" "$BUILD/wheel" "$ROOT/dist"
 
 python3 -m pip wheel --no-deps -w "$BUILD/wheel" "$ROOT"
 cp "$ROOT/packaging/appimage/"* "$BUILD/recipe/"
-cp "$ROOT/data/tuxmeeter.png" "$BUILD/recipe/"
+cp "$ROOT/data/equinox.png" "$BUILD/recipe/"
 ls "$BUILD"/wheel/*.whl > "$BUILD/recipe/requirements.txt"
 
 ARGS=(-p "$PYTHON_VERSION" --no-packaging)
@@ -34,10 +34,10 @@ QT="$PYSIDE/Qt"
 
 python3 -m pip download --no-deps --only-binary=:all: --platform manylinux1_x86_64 \
     -d "$BUILD/rnnoise" "pyrnnoise==$RNNOISE_VERSION"
-mkdir -p "$SITE/tuxmeeter/lib"
+mkdir -p "$SITE/equinox/lib"
 python3 -c "import sys, zipfile; z = zipfile.ZipFile(sys.argv[1]); \
 name = next(n for n in z.namelist() if n.endswith('/librnnoise.so')); \
-open(sys.argv[2], 'wb').write(z.read(name))" "$(ls "$BUILD"/rnnoise/pyrnnoise-*.whl)" "$SITE/tuxmeeter/lib/librnnoise.so"
+open(sys.argv[2], 'wb').write(z.read(name))" "$(ls "$BUILD"/rnnoise/pyrnnoise-*.whl)" "$SITE/equinox/lib/librnnoise.so"
 
 rm -rf "$SITE"/pip "$SITE"/pip-*.dist-info
 rm -rf "$QT/qml" "$QT/metatypes" "$QT/translations" "$QT/libexec"
@@ -61,7 +61,7 @@ find "$SITE" -type d -name tests -path "*/scipy/*" -prune -exec rm -rf {} +
 find "$SITE" -type d -name tests -path "*/numpy/*" -prune -exec rm -rf {} +
 find "$APPDIR" -name "__pycache__" -type d -prune -exec rm -rf {} +
 
-ln -sfn tuxmeeter.png "$APPDIR/.DirIcon"
+ln -sfn equinox.png "$APPDIR/.DirIcon"
 for wrapper in "$APPDIR"/usr/bin/python*; do
     if [ -f "$wrapper" ] && head -c 2 "$wrapper" | grep -q '#!'; then
         sed -i 's|^"\$APPDIR/opt/python|exec "$APPDIR/opt/python|' "$wrapper"

@@ -2,8 +2,8 @@ import json
 
 import pytest
 
-from tuxmeeter import presets
-from tuxmeeter.config import default_config, default_eq
+from equinox import presets
+from equinox.config import default_config, default_eq
 
 APO = """Preamp: -6.4 dB
 Filter 1: ON LSC Fc 105 Hz Gain 5.5 dB Q 0.70

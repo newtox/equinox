@@ -1,4 +1,4 @@
-from tuxmeeter.config import default_config, merge_config
+from equinox.config import default_config, merge_config
 
 
 def test_theme_and_window_defaults():
@@ -25,5 +25,5 @@ def test_saved_defaults_are_validated():
 
 
 def test_renamed_programs_stay_assigned():
-    cfg = merge_config({"inputs": {"V1": {"apps": ["orbit", "spotify", 3]}}})
-    assert cfg["inputs"]["V1"]["apps"] == ["tuxstudio", "spotify"]
+    cfg = merge_config({"inputs": {"V1": {"apps": ["tuxstudio", "spotify", 3]}}})
+    assert cfg["inputs"]["V1"]["apps"] == ["orbit", "spotify"]

@@ -1,6 +1,6 @@
 import pytest
 
-from tuxmeeter.accents import ACCENTS, DEFAULT_ACCENT, accent_colors, accent_names
+from equinox.accents import ACCENTS, DEFAULT_ACCENT, accent_colors, accent_names
 
 
 def test_every_accent_has_a_label():

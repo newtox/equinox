@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from scipy.io import wavfile
 
-from tuxmeeter.effects import REGISTRY, create_effect, new_effect_cfg, normalize_effect_cfg
+from equinox.effects import REGISTRY, create_effect, new_effect_cfg, normalize_effect_cfg
 
 FS = 48000
 BLOCK = 512

@@ -29,7 +29,7 @@ class VirtualDevices:
     def __init__(self):
         self.modules = {}
 
-    # Removes TuxMeeter modules left over from a crash or a previous run before new ones are loaded.
+    # Removes Equinox modules left over from a crash or a previous run before new ones are loaded.
     def purge(self):
         for line in run(["pactl", "list", "short", "modules"]).splitlines():
             cols = line.split("\t")
@@ -82,7 +82,7 @@ class VirtualDevices:
 
     def restore_defaults(self, cfg, before):
         """Sets the default playback and recording device to the virtual device chosen in the config.
-        If none is chosen, the defaults from before are put back, unless they were TuxMeeter's own.
+        If none is chosen, the defaults from before are put back, unless they were Equinox's own.
         """
         for kind in ("sink", "source"):
             wanted = cfg.get("defaults", {}).get(kind)
@@ -111,7 +111,7 @@ def get_default(kind):
 
 def list_nodes():
     """The audio devices from pw-dump that can be chosen as input or output, sorted by name.
-    TuxMeeter's own devices are left out.
+    Equinox's own devices are left out.
 
     Returns:
         Two lists of (node name, description): sources and sinks.
@@ -280,7 +280,7 @@ class Linker(threading.Thread):
         return links
 
     def desired(self):
-        """The links TuxMeeter needs: from each enabled input's device to the mixer,
+        """The links Equinox needs: from each enabled input's device to the mixer,
         and from the mixer's bus outputs to each enabled bus device.
 
         Returns:
@@ -318,7 +318,7 @@ class Linker(threading.Thread):
     @staticmethod
     def app_streams():
         """The apps currently playing audio, with the sink each one plays to.
-        TuxMeeter's own streams are left out.
+        Equinox's own streams are left out.
 
         Returns:
             A list of (stream index, app key, app name, sink name).
@@ -360,13 +360,13 @@ class Linker(threading.Thread):
                     try_run(["pactl", "move-sink-input", index, fallback])
 
     def reconcile(self):
-        """Creates the missing links and removes the ones TuxMeeter no longer needs."""
+        """Creates the missing links and removes the ones Equinox no longer needs."""
         want = self.desired()
         have = self.current_links()
         for out_port, in_port in want - have:
             if try_run(["pw-link", out_port, in_port]):
                 self.made.add((out_port, in_port))
-        # Only links TuxMeeter created itself are removed, never links the user made by hand.
+        # Only links Equinox created itself are removed, never links the user made by hand.
         for out_port, in_port in (self.made & have) - want:
             try_run(["pw-link", "-d", out_port, in_port])
         self.made &= want

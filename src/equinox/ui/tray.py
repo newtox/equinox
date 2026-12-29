@@ -12,7 +12,7 @@ class Tray(QtWidgets.QSystemTrayIcon):
         self.win = win
         self.setToolTip(APP_NAME)
         menu = QtWidgets.QMenu()
-        self.toggle_action = menu.addAction(tr("Show TuxMeeter"), self.toggle_window)
+        self.toggle_action = menu.addAction(tr("Show Equinox"), self.toggle_window)
         menu.addSeparator()
         self.autostart_action = menu.addAction(tr("Start at login"))
         self.autostart_action.setCheckable(True)
@@ -31,7 +31,7 @@ class Tray(QtWidgets.QSystemTrayIcon):
 
     def sync(self):
         """Updates the menu before it opens: show or hide, and whether autostart is on."""
-        self.toggle_action.setText(tr("Hide TuxMeeter") if self.win.isVisible() else tr("Show TuxMeeter"))
+        self.toggle_action.setText(tr("Hide Equinox") if self.win.isVisible() else tr("Show Equinox"))
         self.autostart_action.blockSignals(True)
         self.autostart_action.setChecked(desktop_entry.autostart_enabled())
         self.autostart_action.blockSignals(False)

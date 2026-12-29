@@ -1,14 +1,15 @@
 import os
 from pathlib import Path
 
-APP_NAME = "TuxMeeter"
-APP_ID = "tuxmeeter"
+APP_NAME = "Equinox"
+APP_ID = "equinox"
 CONFIG_DIR = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / APP_ID
 CONFIG_FILE = CONFIG_DIR / "config.json"
 LOG_DIR = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / APP_ID
 RUNTIME_DIR = Path(os.environ.get("XDG_RUNTIME_DIR") or "/tmp")
 LATENCY = "512/48000"
 PORT_TAG = "tm_"
+# Keeps the name from before the program was renamed, because other programs remember the devices by it.
 NODE_PREFIX = "tuxmeeter_"
 
 HW_INPUTS = ["HW1", "HW2", "HW3"]
@@ -35,4 +36,4 @@ def virt_node(key):
 
 def virt_desc(key):
     """The name a virtual input or bus is shown with in other apps."""
-    return f"TuxMeeter-{key}"
+    return f"Equinox-{key}"

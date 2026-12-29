@@ -116,7 +116,7 @@ def match_device(name, devices):
 
 
 def _routes(strip, available):
-    """The buses a Voicemeeter strip sends to, as far as they exist in TuxMeeter."""
+    """The buses a Voicemeeter strip sends to, as far as they exist in Equinox."""
     routes = []
     for i, bus in enumerate(HW_BUSES, 1):
         if strip.get("busa" if i == 1 else f"busa{i}", strip.get(f"busa{i}")) == "1" and bus in available:
@@ -128,7 +128,7 @@ def _routes(strip, available):
 
 
 def _eq(cells, enabled):
-    """Turns Voicemeeter's EQ cells into a TuxMeeter EQ."""
+    """Turns Voicemeeter's EQ cells into an Equinox EQ."""
     bands = []
     for _, cell in sorted(cells.items()):
         kind = EQ_TYPES.get(int(_num(cell.get("EQtype"), 0)), "peak")
@@ -182,7 +182,7 @@ def _app_key(label):
 
 
 def import_voicemeeter(path, sources=(), sinks=()):
-    """Builds a TuxMeeter config from a Voicemeeter settings file: channel names, devices,
+    """Builds an Equinox config from a Voicemeeter settings file: channel names, devices,
     volumes, routing, EQs and the effects that have a counterpart. Unused channels are hidden.
 
     Args:
@@ -265,7 +265,7 @@ def import_voicemeeter(path, sources=(), sinks=()):
         fill(cfg["inputs"][key], vm_index, labels.get(f"LabelStrip{vm_index}") or dev, dev, sources)
         notes.append(tr("{source} → {target}", source=cfg["inputs"][key]["name"], target=key))
     for vm_index in hw_sources[len(HW_INPUTS):]:
-        notes.append(tr("Skipped {name}: TuxMeeter has only {n} hardware inputs.",
+        notes.append(tr("Skipped {name}: Equinox has only {n} hardware inputs.",
                         name=labels.get(f"LabelStrip{vm_index}") or device_name(in_devs, vm_index), n=len(HW_INPUTS)))
 
     for key, (kind, vm_index, virtual_no) in zip(VIRT_INPUTS, virtual_sources, strict=False):
@@ -282,7 +282,7 @@ def import_voicemeeter(path, sources=(), sinks=()):
             notes.append(tr("{source} → {target}", source=label or key, target=key))
     for kind, vm_index, virtual_no in virtual_sources[len(VIRT_INPUTS):]:
         label = labels.get(f"LabelVirtualStrip{virtual_no}" if kind == "virtual" else f"LabelStrip{vm_index}")
-        notes.append(tr("Skipped {name}: TuxMeeter has only {n} virtual inputs.", name=label or vm_index,
+        notes.append(tr("Skipped {name}: Equinox has only {n} virtual inputs.", name=label or vm_index,
                         n=len(VIRT_INPUTS)))
 
     for i, key in enumerate(HW_BUSES[:n_a], 1):
@@ -330,7 +330,7 @@ def import_voicemeeter(path, sources=(), sinks=()):
         notes.append(tr("Unused channels are hidden: {keys}. Show them under Audio → Channels …",
                         keys=", ".join(hidden)))
     if n_a > len(HW_BUSES) or n_b > len(VIRT_BUSES):
-        notes.append(tr("Voicemeeter has more outputs than TuxMeeter; the extra ones were skipped."))
+        notes.append(tr("Voicemeeter has more outputs than Equinox; the extra ones were skipped."))
 
     sends = any(_num(s.get(k)) > 0 for s in strips.values() for k in ("sendR", "sendD", "sendFx1", "sendFx2"))
     if sends:

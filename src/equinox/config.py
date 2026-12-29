@@ -20,7 +20,7 @@ BUFFER_SIZES = (0, 256, 512, 1024, 2048)
 DEFAULT_BUFFER = 512
 THEMES = ("dark", "light", "system")
 # Programs that got a new name, so they stay assigned to their virtual input.
-RENAMED_APPS = {"orbit": "tuxstudio", "soundpad_linux": "tuxpad"}
+RENAMED_APPS = {"tuxstudio": "orbit", "tuxpad": "meteor", "soundpad_linux": "meteor"}
 
 
 def new_band(kind="peak", freq=1000.0, gain=0.0, q=1.0, on=True):

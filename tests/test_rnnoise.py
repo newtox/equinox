@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from tuxmeeter.effects import create_effect, new_effect_cfg, rnnoise
+from equinox.effects import create_effect, new_effect_cfg, rnnoise
 
 
 class FakeLib:

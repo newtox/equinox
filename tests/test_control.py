@@ -8,10 +8,10 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from PySide6 import QtWidgets  # noqa: E402
 
-from tuxmeeter import control  # noqa: E402
-from tuxmeeter.config import default_config  # noqa: E402
-from tuxmeeter.mixer import Mixer  # noqa: E402
-from tuxmeeter.ui.window import MainWindow  # noqa: E402
+from equinox import control  # noqa: E402
+from equinox.config import default_config  # noqa: E402
+from equinox.mixer import Mixer  # noqa: E402
+from equinox.ui.window import MainWindow  # noqa: E402
 
 
 @pytest.fixture

@@ -17,10 +17,10 @@ _lib = None
 
 
 def library_candidates():
-    """The places librnnoise.so is looked for: TUXMEETER_RNNOISE, the bundled copy,
+    """The places librnnoise.so is looked for: EQUINOX_RNNOISE, the bundled copy,
     the pyrnnoise package and the system library path.
     """
-    env = os.environ.get("TUXMEETER_RNNOISE")
+    env = os.environ.get("EQUINOX_RNNOISE")
     if env:
         yield Path(env)
     yield Path(__file__).resolve().parent.parent / "lib" / "librnnoise.so"

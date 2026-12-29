@@ -1,6 +1,6 @@
 import pytest
 
-from tuxmeeter.voicemeeter import VoicemeeterError, import_voicemeeter, match_device
+from equinox.voicemeeter import VoicemeeterError, import_voicemeeter, match_device
 
 
 def strip(i, **attrs):

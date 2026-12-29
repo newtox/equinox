@@ -2,15 +2,19 @@
 set -e
 
 SRC="$(cd "$(dirname "$0")" && pwd)"
-APP_DIR="$HOME/.local/share/tuxmeeter"
-BIN="$HOME/.local/bin/tuxmeeter"
-DESKTOP="$HOME/.local/share/applications/tuxmeeter.desktop"
-ICON="$HOME/.local/share/icons/hicolor/256x256/apps/tuxmeeter.png"
+APP_DIR="$HOME/.local/share/equinox"
+BIN="$HOME/.local/bin/equinox"
+DESKTOP="$HOME/.local/share/applications/equinox.desktop"
+ICON="$HOME/.local/share/icons/hicolor/256x256/apps/equinox.png"
+OLD_IDS=(tuxmeeter)
 
 if [ "$1" = "--uninstall" ]; then
-    pkill -f "python3 -m tuxmeeter" 2>/dev/null || true
-    rm -rf "$APP_DIR" "$BIN" "$DESKTOP" "$ICON" "$HOME/.config/autostart/tuxmeeter.desktop"
-    echo "TuxMeeter removed. Your settings are kept in ~/.config/tuxmeeter"
+    pkill -f "python3 -m equinox" 2>/dev/null || true
+    rm -rf "$APP_DIR" "$BIN" "$DESKTOP" "$ICON" "$HOME/.config/autostart/equinox.desktop"
+    for OLD in "${OLD_IDS[@]}"; do
+        [ -L "$HOME/.local/bin/$OLD" ] && rm -f "$HOME/.local/bin/$OLD"
+    done
+    echo "Equinox removed. Your settings are kept in ~/.config/equinox"
     exit 0
 fi
 
@@ -40,21 +44,31 @@ python3 -c "import importlib.util, sys; sys.exit(importlib.util.find_spec('pyrnn
 
 rm -rf "$APP_DIR"
 mkdir -p "$APP_DIR" "$(dirname "$BIN")" "$(dirname "$DESKTOP")"
-cp -r "$SRC/src/tuxmeeter" "$APP_DIR/"
+cp -r "$SRC/src/equinox" "$APP_DIR/"
 find "$APP_DIR" -name "__pycache__" -type d -prune -exec rm -rf {} +
 
 cat > "$BIN" <<EOS
 #!/bin/sh
-PYTHONPATH="$APP_DIR\${PYTHONPATH:+:\$PYTHONPATH}" exec python3 -m tuxmeeter "\$@"
+PYTHONPATH="$APP_DIR\${PYTHONPATH:+:\$PYTHONPATH}" exec python3 -m equinox "\$@"
 EOS
 chmod 755 "$BIN"
 
-install -Dm644 "$SRC/data/tuxmeeter.png" "$ICON"
-sed "s|^Exec=.*|Exec=$BIN|" "$SRC/data/tuxmeeter.desktop" > "$DESKTOP"
+install -Dm644 "$SRC/data/equinox.png" "$ICON"
+sed "s|^Exec=.*|Exec=$BIN|" "$SRC/data/equinox.desktop" > "$DESKTOP"
+
+# Equinox was called TuxMeeter before. The old command stays as a link, so hotkeys that use it keep working.
+for OLD in "${OLD_IDS[@]}"; do
+    if [ -d "$HOME/.local/share/$OLD" ] || [ -L "$HOME/.local/bin/$OLD" ]; then
+        rm -rf "$HOME/.local/share/$OLD" "$HOME/.local/share/applications/$OLD.desktop" \
+            "$HOME/.local/share/icons/hicolor/256x256/apps/$OLD.png" "$HOME/.local/bin/$OLD"
+        ln -s "$BIN" "$HOME/.local/bin/$OLD"
+        echo "Replaced $OLD. Equinox takes over its settings on the first start."
+    fi
+done
 update-desktop-database "$(dirname "$DESKTOP")" 2>/dev/null || true
 
 echo
-echo "Done! Start TuxMeeter from your application menu or with: tuxmeeter"
+echo "Done! Start Equinox from your application menu or with: equinox"
 case ":$PATH:" in
     *":$HOME/.local/bin:"*) ;;
     *) echo "Note: ~/.local/bin is not in your PATH – use the full path $BIN." ;;

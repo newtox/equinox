@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from tuxmeeter import dsp
-from tuxmeeter.config import default_channel, default_eq
+from equinox import dsp
+from equinox.config import default_channel, default_eq
 
 FS = 48000
 
@@ -98,7 +98,7 @@ def test_effect_chain_runs_in_order_and_bypasses():
 
 
 def test_rarely_used_channels_start_hidden():
-    from tuxmeeter.config import default_config, is_enabled
+    from equinox.config import default_config, is_enabled
     cfg = default_config()
     hidden = [k for k in [*cfg["inputs"], *cfg["buses"]] if not is_enabled(cfg, k)]
     assert hidden == ["HW3", "A3", "A4", "A5", "B3"]

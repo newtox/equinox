@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "tuxmeeter"
+name = "equinox"
 dynamic = ["version"]
 description = "Voicemeeter-style mixer with virtual inputs, outputs and EQ for PipeWire"
 readme = "README.md"
@@ -17,20 +17,20 @@ dependencies = ["PySide6-Essentials", "numpy", "scipy", "JACK-Client"]
 dev = ["pytest>=8", "ruff>=0.6"]
 
 [project.urls]
-Homepage = "https://github.com/newtox/tuxmeeter"
-Issues = "https://github.com/newtox/tuxmeeter/issues"
+Homepage = "https://github.com/newtox/equinox"
+Issues = "https://github.com/newtox/equinox/issues"
 
 [project.gui-scripts]
-tuxmeeter = "tuxmeeter.__main__:main"
+equinox = "equinox.__main__:main"
 
 [tool.setuptools.dynamic]
-version = { attr = "tuxmeeter.__version__" }
+version = { attr = "equinox.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-tuxmeeter = ["locales/*.json", "resources/*.png", "resources/*.svg"]
+equinox = ["locales/*.json", "resources/*.png", "resources/*.svg"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

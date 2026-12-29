@@ -3,7 +3,7 @@ import os
 import shutil
 import sys
 
-from . import __version__
+from . import __version__, legacy
 from .config import load_buffer, load_language
 from .constants import APP_ID, APP_NAME, LATENCY
 from .i18n import set_language, tr
@@ -24,16 +24,16 @@ def bootstrap():
     """Restarts the program under pw-jack, so the JACK client talks to PipeWire,
     with the buffer size from the settings. Does nothing if that already happened or pw-jack is missing.
     """
-    if os.environ.get("TUXMEETER_PWJACK") or not shutil.which("pw-jack"):
+    if os.environ.get("EQUINOX_PWJACK") or not shutil.which("pw-jack"):
         return
-    env = dict(os.environ, TUXMEETER_PWJACK="1")
+    env = dict(os.environ, EQUINOX_PWJACK="1")
     env.setdefault("PIPEWIRE_LATENCY", LATENCY)
     buffer = load_buffer()
     if buffer and "PIPEWIRE_QUANTUM" not in env:
         env["PIPEWIRE_QUANTUM"] = f"{buffer}/48000"
-        env["TUXMEETER_QUANTUM"] = "1"
+        env["EQUINOX_QUANTUM"] = "1"
     flags = ["-s"] if sys.flags.no_user_site else []
-    os.execvpe("pw-jack", ["pw-jack", sys.executable, *flags, "-m", "tuxmeeter", *sys.argv[1:]], env)
+    os.execvpe("pw-jack", ["pw-jack", sys.executable, *flags, "-m", "equinox", *sys.argv[1:]], env)
 
 
 def report(text):
@@ -53,6 +53,11 @@ def main():
         return 1
     set_language(load_language())
     build_parser().parse_known_args()
+    if not legacy.stop_old_version():
+        report(tr("{app} is already running.", app=legacy.OLD_NAME))
+        return 1
+    if legacy.take_over_config():
+        set_language(load_language())
     bootstrap()
     try:
         from .app import run

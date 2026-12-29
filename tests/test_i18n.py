@@ -4,9 +4,9 @@ from pathlib import Path
 
 import pytest
 
-from tuxmeeter import i18n
+from equinox import i18n
 
-SRC = Path(__file__).parent.parent / "src" / "tuxmeeter"
+SRC = Path(__file__).parent.parent / "src" / "equinox"
 PLACEHOLDER = re.compile(r"\{(\w+)\}")
 
 

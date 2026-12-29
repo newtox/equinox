@@ -10,7 +10,7 @@ import time
 
 from PySide6 import QtCore, QtNetwork, QtWidgets
 
-from . import __version__, control, desktop_entry, updater
+from . import __version__, control, desktop_entry, legacy, updater
 from .config import load_accent, load_config, load_theme, save_config
 from .constants import APP_ID, APP_NAME, LOG_DIR, RUNTIME_DIR
 from .engine import Engine
@@ -18,11 +18,11 @@ from .i18n import tr
 from .pipewire import Linker, VirtualDevices
 from .ui.style import apply_theme
 from .ui.tray import Tray
-from .ui.window import MainWindow
+from .ui.window import ICON_PATH, MainWindow
 
 
 def acquire_lock():
-    """Takes the lock that allows only one TuxMeeter per user.
+    """Takes the lock that allows only one Equinox per user.
     Returns the lock's file descriptor, or None if another instance holds it.
     """
     RUNTIME_DIR.mkdir(parents=True, exist_ok=True)
@@ -123,19 +123,19 @@ def retry(action, attempts):
 
 
 def restart_command(win, argv):
-    """The command and environment to start TuxMeeter again, e.g. after an update.
+    """The command and environment to start Equinox again, e.g. after an update.
     The AppImage's and our own audio variables are removed, so the new process sets them up fresh.
     """
     args = [a for a in argv[1:] if a != "--minimized"]
     env = updater.clean_environment(os.environ)
-    env.pop("TUXMEETER_PWJACK", None)
-    if env.pop("TUXMEETER_QUANTUM", None):
+    env.pop("EQUINOX_PWJACK", None)
+    if env.pop("EQUINOX_QUANTUM", None):
         env.pop("PIPEWIRE_QUANTUM", None)
     if win.update_path:
         return [win.update_path, *args], env
     if os.environ.get("APPIMAGE"):
         return [os.environ["APPIMAGE"], *args], env
-    return [sys.executable, "-m", "tuxmeeter", *args], env
+    return [sys.executable, "-m", "equinox", *args], env
 
 
 def start_after_exit(command, env):
@@ -206,6 +206,7 @@ def run(argv):
         win.tray.show()
     app.setQuitOnLastWindowClosed(win.tray is None)
     server = listen_for_instances(win)
+    legacy.take_over_entries(ICON_PATH)
     desktop_entry.refresh_autostart()
     win.refresh_devices()
     gc.collect()

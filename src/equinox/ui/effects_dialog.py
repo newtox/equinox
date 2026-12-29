@@ -490,11 +490,11 @@ class EffectsDialog(QtWidgets.QDialog):
         self.commit(chain[0])
 
     def on_export(self):
-        """Exports the chain as a TuxMeeter effects preset."""
+        """Exports the chain as an Equinox effects preset."""
         if not any(c["type"] != EQ_SLOT for c in self.chain):
             QtWidgets.QMessageBox.information(self, tr("Export effects"), tr("There are no effects to export."))
             return
-        path = ask_save(self, tr("Export effects"), tr("TuxMeeter effects (*.json)"),
+        path = ask_save(self, tr("Export effects"), tr("Equinox effects (*.json)"),
                         safe_name(channel_name(self.strip.cfg, self.strip.key)) + "-effects")
         if not path:
             return

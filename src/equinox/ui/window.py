@@ -23,7 +23,7 @@ from .style import COLORS, apply_theme, section_color
 from .update import Updater
 
 ICON_PATH = Path(__file__).resolve().parent.parent / "resources" / "icon.png"
-REPO_URL = "https://github.com/newtox/tuxmeeter"
+REPO_URL = "https://github.com/newtox/equinox"
 MIN_WIDTH = 420
 MIN_FIT_WIDTH = 640
 DEFAULT_HEIGHT = 760
@@ -155,7 +155,7 @@ class MainWindow(QtWidgets.QMainWindow):
         self.status = QtWidgets.QLabel()
         bar.addWidget(self.note_label, 1)
         bar.addPermanentWidget(self.status)
-        self.hint = tr("Assign programs to a virtual input with <b>Apps …</b> · pick <b>TuxMeeter-B1–B3</b> as the "
+        self.hint = tr("Assign programs to a virtual input with <b>Apps …</b> · pick <b>Equinox-B1–B3</b> as the "
                        "microphone in Discord/OBS · double-click a fader to reset it to 0 dB")
         self.note_label.setText(self.hint)
 
@@ -376,7 +376,7 @@ class MainWindow(QtWidgets.QMainWindow):
 
     def import_settings(self):
         """Imports a settings file after asking, then restarts with it."""
-        path = ask_open(self, tr("Import settings"), tr("TuxMeeter settings (*.json);;All files (*)"))
+        path = ask_open(self, tr("Import settings"), tr("Equinox settings (*.json);;All files (*)"))
         if not path:
             return
         try:
@@ -386,7 +386,7 @@ class MainWindow(QtWidgets.QMainWindow):
             return
         answer = QtWidgets.QMessageBox.question(
             self, tr("Import settings"),
-            tr("This replaces all channels, routing, EQs and effects. TuxMeeter restarts afterwards. Continue?"))
+            tr("This replaces all channels, routing, EQs and effects. Equinox restarts afterwards. Continue?"))
         if answer != QtWidgets.QMessageBox.StandardButton.Yes:
             return
         self.apply_imported(new)
@@ -432,14 +432,14 @@ class MainWindow(QtWidgets.QMainWindow):
         box.setWindowTitle(title)
         box.setIcon(QtWidgets.QMessageBox.Icon.Question)
         box.setText(
-            tr("This replaces all channels, routing, EQs and effects. TuxMeeter restarts afterwards. Continue?"))
+            tr("This replaces all channels, routing, EQs and effects. Equinox restarts afterwards. Continue?"))
         box.setInformativeText("\n".join(lines))
         box.setStandardButtons(QtWidgets.QMessageBox.StandardButton.Yes | QtWidgets.QMessageBox.StandardButton.Cancel)
         if box.exec() == QtWidgets.QMessageBox.StandardButton.Yes:
             self.apply_imported(result.cfg)
 
     def export_settings(self):
-        path = ask_save(self, tr("Export settings"), tr("TuxMeeter settings (*.json)"), "tuxmeeter-settings")
+        path = ask_save(self, tr("Export settings"), tr("Equinox settings (*.json)"), "equinox-settings")
         if not path:
             return
         try:
@@ -595,7 +595,7 @@ class MainWindow(QtWidgets.QMainWindow):
             if not self.cfg["tray_hint_shown"]:
                 self.cfg["tray_hint_shown"] = True
                 self.schedule_save()
-                self.tray.notify(tr("TuxMeeter keeps running in the tray. Quit it from the tray menu."))
+                self.tray.notify(tr("Equinox keeps running in the tray. Quit it from the tray menu."))
             return
         event.accept()
         QtWidgets.QApplication.quit()
