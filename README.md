@@ -15,7 +15,7 @@ A mixer for Linux in the style of Voicemeeter Potato. It creates virtual inputs 
 - **3 hardware inputs** for microphones and audio interfaces
 - **5 virtual inputs** `Equinox-V1` to `V5` (Desktop, Browser, Music, Game, Voice chat). Assign programs like Firefox or Spotify with **Apps …**; Equinox remembers the assignment and moves the app back every time it starts
 - **5 hardware outputs** A1–A5 for headphones, speakers, headsets …
-- **3 virtual outputs** `Equinox-B1` to `B3`, which show up as microphones in Discord, OBS etc.
+- **3 virtual outputs** `Equinox-B1` to `B3`, which show up as microphones in Discord, OBS and other programs
 - Routing matrix on every input, faders from −60 to +12 dB, mute, solo and level meters
 - **Monitoring**: switch on the headphone button on any input or virtual output to hear it on an output of your choice at its own volume
 - **Start at login** hidden in the tray, close to tray, single instance
@@ -28,6 +28,14 @@ A mixer for Linux in the style of Voicemeeter Potato. It creates virtual inputs 
 - Dark, light and system theme with five accent colors; the window fits itself to the channels you show
 - **Updates itself**: the AppImage finds new releases and installs them with one click
 - English and German interface
+
+## Related programs
+
+Equinox works on its own, but it is part of a set of programs for streaming on Linux:
+
+- [Orbit](https://github.com/newtox/orbit): recording and streaming with scenes, like OBS
+- [Meteor](https://github.com/newtox/meteor): a soundboard that plays into your microphone
+- [Rover](https://github.com/newtox/rover): your phone as a stream deck that controls the other three
 
 ## Requirements
 
@@ -137,10 +145,10 @@ Presets are saved to `~/.config/equinox/presets` by default. When you import an 
 
 ## Channels and status
 
-- **Hide channels** you don't use under *Audio → Channels …* (Ctrl+K), with the **Channels …** button or by right-clicking a channel. On first start HW3, A3–A5 and B3 are hidden. A hidden virtual channel (e.g. `Equinox-V3`) is removed from PipeWire, so it no longer shows up in the system sound settings or in apps. Tick it again to bring it back.
-- **Default device**: virtual channels show **✓ Default** when they are the system-wide default output or microphone; otherwise the button sets them as default. Equinox remembers that choice and makes the virtual device the default again every time it starts, because the device doesn't exist while Equinox isn't running. Hardware channels show **★** under their name when their device is the system default.
-- **Apps**: below **Apps (n) …** you see the assigned programs; a green dot means the program is playing right now, a grey one means it is assigned but silent.
-- **Reload devices** (F5) shows a spinner while it searches and then how many inputs and outputs it found, plus newly connected or removed devices. Hover over the button to see the current default devices.
+- **Hide channels** you don't use under *Audio → Channels …* (Ctrl+K), with the **Channels …** button or by right-clicking a channel. On first start HW3, A3–A5 and B3 are hidden. A hidden virtual channel (e.g. `Equinox-V3`) is removed from PipeWire, so it no longer shows up in the system sound settings or in apps. Tick it again to bring it back
+- **Default device**: virtual channels show **✓ Default** when they are the system-wide default output or microphone; otherwise the button sets them as default. Equinox remembers that choice and makes the virtual device the default again every time it starts, because the device doesn't exist while Equinox isn't running. Hardware channels show **★** under their name when their device is the system default
+- **Apps**: below **Apps (n) …** you see the assigned programs; a green dot means the program is playing right now, a grey one means it is assigned but silent
+- **Reload devices** (F5) shows a spinner while it searches and then how many inputs and outputs it found, plus newly connected or removed devices. Hover over the button to see the current default devices
 
 ## Hearing yourself
 
@@ -154,10 +162,10 @@ The **S** button on an input mutes all other inputs while it is on, like *Solo* 
 
 ## Autostart and tray
 
-- *File → Start at login* (also in the tray menu) adds Equinox to your desktop's autostart. It then starts hidden in the tray, and waits for PipeWire if it isn't ready yet.
-- Closing the window keeps Equinox running in the tray; quit it from the tray menu or with *File → Quit*. You can turn that off under *View → Minimize to tray on close*.
-- Starting Equinox a second time brings the running window to the front. If the one you start is newer (e.g. you downloaded a new AppImage by hand), the old one quits and the new one takes over.
-- If you move the AppImage, the autostart entry is updated the next time you start it.
+- *File → Start at login* (also in the tray menu) adds Equinox to your desktop's autostart. It then starts hidden in the tray, and waits for PipeWire if it isn't ready yet
+- Closing the window keeps Equinox running in the tray; quit it from the tray menu or with *File → Quit*. You can turn that off under *View → Minimize to tray on close*
+- Starting Equinox a second time brings the running window to the front. If the one you start is newer (e.g. you downloaded a new AppImage by hand), the old one quits and the new one takes over
+- If you move the AppImage, the autostart entry is updated the next time you start it
 
 ## Remote control
 
