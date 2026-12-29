@@ -22,3 +22,8 @@ def test_invalid_theme_and_window_are_ignored():
 def test_saved_defaults_are_validated():
     cfg = merge_config({"defaults": {"sink": "V2", "source": "A1"}})
     assert cfg["defaults"] == {"sink": "V2", "source": None}
+
+
+def test_renamed_programs_stay_assigned():
+    cfg = merge_config({"inputs": {"V1": {"apps": ["orbit", "spotify", 3]}}})
+    assert cfg["inputs"]["V1"]["apps"] == ["tuxstudio", "spotify"]

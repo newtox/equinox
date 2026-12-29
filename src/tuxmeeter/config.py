@@ -18,6 +18,8 @@ PRESETS_DIR = CONFIG_DIR / "presets"
 BUFFER_SIZES = (0, 256, 512, 1024, 2048)
 DEFAULT_BUFFER = 512
 THEMES = ("dark", "light", "system")
+# Programs that got a new name, so they stay assigned to their virtual input.
+RENAMED_APPS = {"orbit": "tuxstudio", "soundpad_linux": "tuxpad"}
 
 
 def new_band(kind="peak", freq=1000.0, gain=0.0, q=1.0, on=True):
@@ -162,6 +164,8 @@ def merge_config(stored, base=None):
                     ch["eq"] = normalize_eq(value)
                 elif field == "effects":
                     ch["effects"] = normalize_effects(value)
+                elif field == "apps" and "apps" in ch and isinstance(value, list):
+                    ch["apps"] = [RENAMED_APPS.get(app, app) for app in value if isinstance(app, str)]
                 elif field in ch and isinstance(value, type(ch[field])):
                     ch[field] = value
                 elif field == "gain_db" and isinstance(value, int | float):
