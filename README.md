@@ -1,6 +1,6 @@
 # Equinox
 
-A mixer for Linux in the style of Voicemeeter Potato. It creates virtual inputs and outputs in PipeWire, so you can route each app and microphone to any combination of headphones, speakers and virtual microphones for Discord, OBS or your game. Every channel gets a parametric EQ and an effect chain like in EasyEffects.
+A mixer for Linux in the style of Voicemeeter Potato. It creates virtual inputs and outputs in PipeWire, so you can route each app and microphone to any combination of headphones, speakers and virtual microphones for Discord, OBS or your game. Every channel gets a parametric EQ and an effect chain.
 
 > Equinox was called TuxMeeter up to version 0.9. See [Coming from TuxMeeter](#coming-from-tuxmeeter).
 >
@@ -22,7 +22,7 @@ A mixer for Linux in the style of Voicemeeter Potato. It creates virtual inputs 
 - **Hide unused channels**; hidden virtual channels also disappear from the system sound settings
 - **Live status**: which device is the system default, which assigned apps are playing, and an animated device reload that shows what it found
 - **Parametric EQ** with up to 32 bands and preamp on every channel and output (bell, shelves, high-/low-/band-pass, notch) with a frequency response curve
-- **Effect chain** on every channel and output with 24 effects in the style of EasyEffects (compressor, gate, noise reduction, deesser, reverb, pitch …), reorderable and bypassable
+- **Effect chain** on every channel and output with 24 effects (compressor, gate, noise reduction, deesser, reverb, pitch …), reorderable and bypassable
 - **Import and export** of EQ presets (Equinox, Equalizer APO / AutoEQ, EasyEffects), effect chains (Equinox, EasyEffects) and the complete mixer settings
 - **Import of Voicemeeter settings** (Standard, Banana, Potato) to move your Windows setup over
 - Dark, light and system theme with five accent colors; the window fits itself to the channels you show
@@ -117,9 +117,9 @@ Click **FX** on a channel to open its effect chain. **+ Add effect** opens a sea
 | Voice | Voice denoiser (RNNoise), Noise reduction |
 | Utility | Volume, Stereo tools, Crossfeed, Voice suppressor |
 
-The EQ is part of the chain as its own entry (Equalizer) – drag it to decide whether it runs before or after the effects, e.g. EQ first and a limiter last like in EasyEffects. Everything runs before the fader. All effects are computed inside Equinox, so nothing else needs to be installed. **Voice denoiser (RNNoise)** uses the same neural network as EasyEffects and also removes keyboard and mouse clicks; it mutes everything that isn't speech, so put it first in a microphone chain. The AppImage ships RNNoise. With the install script or from source it comes from the `pyrnnoise` package (`pip install --user --no-deps pyrnnoise`); without it the effect shows a hint and lets audio through. **Noise reduction** only removes steady noise like fans or hum.
+The EQ is part of the chain as its own entry (Equalizer) – drag it to decide whether it runs before or after the effects, e.g. EQ first and a limiter last. Everything runs before the fader. All effects are computed inside Equinox, so nothing else needs to be installed. **Voice denoiser (RNNoise)** uses the same neural network as EasyEffects and also removes keyboard and mouse clicks; it mutes everything that isn't speech, so put it first in a microphone chain. The AppImage ships RNNoise. With the install script or from source it comes from the `pyrnnoise` package (`pip install --user --no-deps pyrnnoise`); without it the effect shows a hint and lets audio through. **Noise reduction** only removes steady noise like fans or hum.
 
-A few EasyEffects effects are not included because they need external libraries: echo cancellation, Deep Noise Remover, autotune and the speech processor.
+Not included, because they need external libraries: echo cancellation, Deep Noise Remover, autotune and a speech processor.
 
 ![Effects](docs/effects.png)
 
