@@ -29,15 +29,6 @@ A mixer for Linux in the style of Voicemeeter Potato. It creates virtual inputs 
 - **Updates itself**: the AppImage finds new releases and installs them with one click
 - English and German interface
 
-## Related programs
-
-Equinox works on its own, but it is part of a set of programs for streaming on Linux:
-
-- [Orbit](https://github.com/newtox/orbit): recording and streaming with scenes, like OBS
-- [Meteor](https://github.com/newtox/meteor): a soundboard that plays into your microphone
-- [Rover](https://github.com/newtox/rover): your phone as a stream deck that controls the others
-- [Pulsar](https://github.com/newtox/pulsar): speaks another language live with an AI voice
-
 ## Requirements
 
 - Linux with PipeWire (including `pipewire-pulse` and `pipewire-jack`)
