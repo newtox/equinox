@@ -161,7 +161,7 @@ The **S** button on an input mutes all other inputs while it is on, like *Solo* 
 
 ## Remote control
 
-Programs like [Rover](https://github.com/newtox/rover) can control the running mixer through a local socket that only your user can reach, `/tmp/equinox-<uid>`. Every request is one line of JSON, the answer is one line with `ok` and the state of all visible channels.
+Other programs can control the running mixer through a local socket that only your user can reach, `/tmp/equinox-<uid>`. Every request is one line of JSON, the answer is one line with `ok` and the state of all visible channels.
 
 | Request | What it does |
 |---|---|
