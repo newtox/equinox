@@ -55,7 +55,7 @@ chmod +x Equinox-*-x86_64.AppImage
 
 Or right-click the file → *Properties → Permissions → Is executable*, then double-click it.
 
-On first start the app offers to add itself to your application menu (also available under *File → Add to application menu*). Python, Qt, NumPy and SciPy are bundled; only the audio tools listed under [Requirements](#requirements) come from your system.
+On first start the app offers to add itself to your application menu (also available under *Settings → Add to application menu*). Python, Qt, NumPy and SciPy are bundled; only the audio tools listed under [Requirements](#requirements) come from your system.
 
 Tip: rename the file to `Equinox.AppImage` and keep it in a fixed place such as `~/Applications`. Then the menu entry keeps working when you replace it with a newer version.
 
@@ -154,8 +154,8 @@ The **S** button on an input mutes all other inputs while it is on, like *Solo* 
 
 ## Autostart and tray
 
-- *File → Start at login* (also in the tray menu) adds Equinox to your desktop's autostart. It then starts hidden in the tray, and waits for PipeWire if it isn't ready yet
-- Closing the window keeps Equinox running in the tray; quit it from the tray menu or with *File → Quit*. You can turn that off under *View → Minimize to tray on close*
+- *Settings → Start at login* (also in the tray menu) adds Equinox to your desktop's autostart. It then starts hidden in the tray, and waits for PipeWire if it isn't ready yet
+- Closing the window keeps Equinox running in the tray; quit it from the tray menu or with *File → Quit*. You can turn that off under *Settings → Minimize to tray on close*
 - Starting Equinox a second time brings the running window to the front. If the one you start is newer (e.g. you downloaded a new AppImage by hand), the old one quits and the new one takes over
 - If you move the AppImage, the autostart entry is updated the next time you start it
 
@@ -177,7 +177,7 @@ Other programs can control the running mixer through a local socket that only yo
 The AppImage checks GitHub for a new release a few seconds after it starts. If there is one, it asks whether to install it: Equinox downloads the new AppImage, checks it against the release checksum, replaces the old file and restarts. If the file name contains the version, the new file gets the new version in its name, and the menu entry and the autostart entry are moved to it.
 
 - *Help → Check for updates …* checks right away
-- *Help → Check for updates at start* turns the automatic check off
+- *Settings → Check for updates at start* turns the automatic check off
 - *Help → Show AppImage in file manager* opens the folder the AppImage is in (with `install.sh`: *Show installation folder*)
 - *Skip this version* hides an update until the next one comes out
 - When Equinox starts hidden in the tray, the update shows up as a tray notification and the dialog opens when you open the window
@@ -213,15 +213,15 @@ In Discord, pick `Equinox-B1` as the input device and turn off Discord's noise s
 
 ## Window and theme
 
-- *View → Theme* switches between dark, light and *System*, which follows the light/dark setting of your desktop
-- *View → Accent color* offers violet, blue, green, pink and orange. The colors of the sections stay the same
-- The window is as wide as the channels you show. Hide channels and it shrinks; you can still make it narrower and scroll sideways. *View → Fit window to channels* (Ctrl+0) brings it back to the full width. Equinox remembers the window size
+- *Settings → Theme* switches between dark, light and *System*, which follows the light/dark setting of your desktop
+- *Settings → Accent color* offers violet, blue, green, pink and orange. The colors of the sections stay the same
+- The window is as wide as the channels you show. Hide channels and it shrinks; you can still make it narrower and scroll sideways. *Audio → Fit window to channels* (Ctrl+0) brings it back to the full width. Equinox remembers the window size
 
 ![Light theme with fewer channels](docs/screenshot-light.png)
 
 ## Language
 
-Switch it under *View → Language*. The default language is English; changing it requires a restart (the app offers to do that for you).
+Switch it under *Settings → Language*. The default language is English; changing it requires a restart (the app offers to do that for you).
 
 ## Files
 
@@ -232,7 +232,7 @@ Switch it under *View → Language*. The default language is English; changing i
 
 ## Tips
 
-- Buffer: Equinox runs the audio graph at 512 samples (~10 ms) by default, because its effects are computed in Python. If you hear crackling and the Xruns counter in the status bar goes up, pick a larger size under *Audio → Buffer size*; *Automatic* lets other apps choose (lower latency, but more likely to crackle)
+- Buffer: Equinox runs the audio graph at 512 samples (~10 ms) by default, because its effects are computed in Python. If you hear crackling and the Xruns counter in the status bar goes up, pick a larger size under *Settings → Buffer size*; *Automatic* lets other apps choose (lower latency, but more likely to crackle)
 - Apps only show up in the *Apps …* list while they are playing audio. Once assigned, they stay saved
 - The status bar shows the DSP load. Reverb, convolver and noise reduction are the most demanding effects; if the load gets close to 100 %, raise the buffer as described above
 - Connections you make manually in qpwgraph are kept. Equinox only removes links it created itself
@@ -312,7 +312,7 @@ src/equinox/
 2. Set `_language_name` and translate the values. Keep `{placeholders}` unchanged
 3. Run `pytest`. It checks that every string is translated and the placeholders match
 
-The new language shows up under *View → Language* automatically.
+The new language shows up under *Settings → Language* automatically.
 
 ## Contributing
 
